@@ -5,6 +5,75 @@
 		<bgm>BGM_560</bgm>
 	</music>
 	<entities>
+		<npc id="59001" resId="Pets/pet/910.png" name="哈迪斯" size="246,246" pos="340,200" namePos="20,-45">
+			<description>哈迪斯</description>
+			<dialog>
+				<branch id="default" name="哈迪斯" icon="Pets/pet/910" size="128,128" pos="10,45">
+					<content><![CDATA[界王神在哪里发财呢？]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[挑战哈迪斯]]></description>
+							<action>battle</action>
+							<param>default</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[你俩不就在隔壁吗]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="default">
+					<settings count="3"/>
+					<enemy>
+						<pet id="910" level="100">
+							<status>
+								<atk>600</atk>
+								<mat>600</mat>
+								<def>600</def>
+								<mdf>600</mdf>
+								<spd>400</spd>
+								<hp>5000</hp>
+							</status>
+							<initBuff>-8,17,20,61</initBuff>
+							<loopSkill>15645,15641,15642,15634,15643</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>getPet</action>
+							<param>910,1</param>
+							<condition>activity[11028].done=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=【哈迪斯】已经放入精灵仓库</param>
+							<param>item_icon=pet[910]</param>
+							<param>option_num=1</param>
+							<condition>activity[11028].done=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11028</param>
+							<param>done=true</param>
+							<condition>activity[11028].done=[bool]false[default]false</condition>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+		</npc>
 		<teleport id="1" name="神域天尊殿" pos="130,85" targetMapId="580"/>
 		<teleport id="2" name="神迹领域" pos="740,85" targetMapId="600"/>
 	</entities>		

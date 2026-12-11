@@ -5,6 +5,84 @@
 		<bgm>BGM_4</bgm>
 	</music>
 	<entities>
-	<teleport id="1" name="瞭望露台" pos="150,80" targetMapId="10003"/>
+		<npc id="1000401" resId="Pets/pet/10125" name="萨格罗斯" size="122,126" pos="420,310" namePos="0,0">
+			<anim id="Pets/anim/10125" pos="0.1,0.3" scale="1,1" rotation="0,180,0" />
+			<description>萨格罗斯</description>
+			<dialog>
+				<branch id="default" name="萨格罗斯" icon="Pets/pet/10125" size="122,126" pos="10,35">
+					<content><![CDATA[迪恩不在，由我代班]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[挑战螳螂]]></description>
+							<action>battle</action>
+							<param>default</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[连宇宙海盗的工作都外包啊？]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="default">
+					<settings count="1" parallel="2">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="10125" level="100">
+							<status>
+								<def>600</def>
+								<mdf>600</mdf>
+								<hp>3000</hp>
+							</status>
+							<initBuff>-3,-8,61,93,-3059,-3142,-3082</initBuff>
+							<loopSkill>15675,15677,15678,15679,15680,15681</loopSkill>
+						</pet>
+						<pet id="10124" level="100">
+							<status>
+								<atk>600</atk>
+								<mat>600</mat>
+								<hp>3000</hp>
+							</status>
+							<initBuff>-3,-8,61,93,-3059,-3142,-3082</initBuff>
+							<loopSkill>15667,15668,15669,15670,15671,15672</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>getPet</action>
+							<param>10125,60</param>
+							<condition>activity[20019].done[10125]=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=【萨格罗斯】已经放入精灵仓库</param>
+							<param>item_icon=pet[10125]</param>
+							<param>option_num=1</param>
+							<condition>activity[20019].done[10125]=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>20019</param>
+							<param>done[10125]=true</param>
+							<condition>activity[20019].done[10125]=[bool]false[default]false</condition>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+		</npc>
+		<teleport id="1" name="瞭望露台" pos="150,80" targetMapId="10003"/>
 	</entities>		
 </map>

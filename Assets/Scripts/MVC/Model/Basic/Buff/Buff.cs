@@ -278,10 +278,8 @@ public class Buff
             {
                 var typeName = Status.powerupNames[i];
                 var powerup = referenceBuff.GetBuffIdentifier($"option[{typeName}]");
-                if (powerup != 0)
-                {
-                    result += $"{Status.powerupNamesChinese[i]}{powerup.ToString("+#;-#")}，";
-                }
+                // if (powerup != 0)
+                result += $"{Status.powerupNamesChinese[i]}{powerup.ToString("+#;-#;+0")}，";
             }
             result = result.TrimEnd("，");
             return result;

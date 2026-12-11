@@ -1,0 +1,189 @@
+<map name="龙尊仙境" category="104" id="10970" weather="0">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>235,80</initialPoint>
+	<music category="102">
+		<bgm>BGM_970</bgm>
+	</music>
+	<entities>
+		<npc id="1097001" resId="Pets/pet/12167.png" name="龙尊" size="200,150" pos="380,150" namePos="10,-25">
+			<anim id="Pets/anim/12167" pos="0,0" scale="1,1" />
+			<description>天幕主神龙尊</description>
+			<dialog>
+				<branch id="default" name="龙尊" icon="Pets/pet/12167" size="140,105" pos="10,45">
+					<content><![CDATA[龙尊是天幕龙族、灵蛇一族，还有云泽马族共同祖先！]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[获得龙尊]]></description>
+							<action>openDialog</action>
+							<param>battle</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[最尊重进化论的一集]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+				<branch id="battle" name="龙尊" icon="Pets/pet/12167" size="140,105" pos="10,45">
+					<content><![CDATA[完成三个试炼即可获得龙尊！]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[龙之试炼]]></description>
+							<action>battle</action>
+							<param>dragon</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[蛇之试炼]]></description>
+							<action>battle</action>
+							<param>snake</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[马之试炼]]></description>
+							<action>battle</action>
+							<param>horse</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[获得龙尊]]></description>
+							<action>callback</action>
+							<param>get_pet</param>
+							<condition>activity[11029].done[dragon]=[bool]true[default]false</condition>
+							<condition>activity[11029].done[snake]=[bool]true[default]false</condition>
+							<condition>activity[11029].done[horse]=[bool]true[default]false</condition>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[太麻烦了]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+						<reply type="click">
+							<description><![CDATA[返回前页]]></description>
+							<action>openDialog</action>
+							<param>default</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="dragon">
+					<settings count="1" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12167" level="100">
+							<status>
+								<hp>2000</hp>
+							</status>
+							<initBuff>-3,-8,17,20,61,-3112,-3066,-3082,93</initBuff>
+							<loopSkill>15650,15648,15652,15653,15656,15657,15658,15659</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已完成龙之试炼</param>
+							<param>item_icon=pet[12167]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11029</param>
+							<param>done[dragon]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="snake">
+					<settings count="1" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12167" level="100">
+							<status>
+								<hp>2000</hp>
+							</status>
+							<initBuff>-3,13,14,99,17,20,61,-3112,-3144,-3082,93</initBuff>
+							<loopSkill>15650,15648,15652,15653,15656,15657,15658,15659</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已完成蛇之试炼</param>
+							<param>item_icon=pet[12167]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11029</param>
+							<param>done[snake]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="horse">
+					<settings count="1" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12167" level="100">
+							<status>
+								<hp>2000</hp>
+							</status>
+							<initBuff>13,14,17,20,61,-3112,-3145,-3082,93</initBuff>
+							<loopSkill>15650,15648,15652,15653,15656,15657,15658,15659</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已完成马之试炼</param>
+							<param>item_icon=pet[12167]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11029</param>
+							<param>done[horse]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+			<callbackHandler>
+				<button type="get_pet">
+					<action>getPet</action>
+					<param>12166</param>
+					<condition>activity[11029].done=[bool]false[default]false</condition>
+				</button>
+				<button type="get_pet">
+					<action>openHintbox</action>
+					<param>type=Item</param>
+					<param>title=提示</param>
+					<param>content=【帝龙】已经放入精灵仓库</param>
+					<param>item_icon=pet[12166]</param>
+					<param>option_num=1</param>
+					<condition>activity[11029].done=[bool]false[default]false</condition>
+				</button>
+				<button type="get_pet">
+					<action>setActivity</action>
+					<param>11029</param>
+					<param>done=true</param>
+					<condition>activity[11029].done=[bool]false[default]false</condition>
+				</button>
+			</callbackHandler>
+		</npc>
+	</entities>		
+</map>

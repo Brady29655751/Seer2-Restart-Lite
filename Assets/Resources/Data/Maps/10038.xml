@@ -5,7 +5,11 @@
 	</music>
 	<entities>
 		<npc id="1003801" resId="Pets/pet/10047" name="Lv100 蘑菇怪" size="128,140" pos="520,120" namePos="0,0">
+			<anim id="Pets/anim/10047" pos="0,0.4" scale="1,1" />
 			<description>SPT</description>
+			<wild>
+				<movement mode="wander" radius="220" speed="34" idle="2,6" step="12,26" moveTick="0.05" snap="1" bob="1.25" bobSpeed="2" />
+			</wild>
 			<dialog>
 				<branch id="default" name="蘑菇怪" icon="Pets/pet/10047" size="115,126" pos="10,35">
 					<content><![CDATA[Rua!!!!]]></content>
@@ -24,6 +28,21 @@
 							<description><![CDATA[神迹觉醒]]></description>
 							<action>battle</action>
 							<param>miracle</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[常态神迹]]></description>
+							<action>battle</action>
+							<param>resident_miracle</param>
+							<condition>firstPet.uid=14693</condition>
+						</func>
+						<func type="branch">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=将神迹蘑菇怪设为首发再来挑战吧</param>
+							<param>item_icon=pet[14693]</param>
+							<param>option_num=1</param>
+							<condition>firstPet.uidNOT14693</condition>
 						</func>
 					</functionHandler>
 					<replyHandler>
@@ -129,6 +148,43 @@
 						    <param>title=选择要进化的巨蘑怪</param>
 						    <param>option_num=2</param>
 						    <param>callback=miracle</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="resident_miracle">
+					<settings count="1">
+						<mode>4</mode>
+						<weather>1</weather>
+						<initBuff>(field:600000)</initBuff>
+					</settings>
+					<enemy>
+						<pet id="20019" level="105">
+							<status>
+								<spd>1000</spd>
+								<hp>20000</hp>
+								<cri>-1000</cri>
+							</status>
+							<initBuff>-8,61</initBuff>
+							<loopSkill>12575,12576,12577,12578,12579</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>setPet</action>
+							<param>maxLevel=105</param>
+							<param>level=105</param>
+						</button>
+						<button type="auto">
+							<action>evolvePet</action>
+							<param>20020</param>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=神迹蘑菇怪已常驻神迹形态</param>
+							<param>item_icon=pet[14693]</param>
+							<param>option_num=1</param>
 						</button>
 					</winHandler>
 				</branch>

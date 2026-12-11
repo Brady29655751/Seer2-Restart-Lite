@@ -1240,8 +1240,15 @@ public static class EffectAbilityHandler
         // 特殊通道：多個印記轉化為一個印記
         if (string.IsNullOrEmpty(key) && (buffList.Count > 1) && (typeExpr[0] == "id") && (opExpr[0] == "SET") && (options == "merge"))
         {
-            var buff = buffList[0];
-            buff.SetBuffIdentifier("id", Parser.ParseEffectOperation(valueExpr[0], effect, lhsUnit, rhsUnit));
+            var targetBuffId = (int)Parser.ParseEffectOperation(valueExpr[0], effect, lhsUnit, rhsUnit);
+            var buff = lhsUnit.pet.buffController.GetBuff(targetBuffId);
+
+            if (buff == null)
+                buff = buffList[0];
+            else
+                buffList.Insert(0, buff);
+
+            buff.SetBuffIdentifier("id", targetBuffId);
             buff.turn += buffList.Skip(1).Sum(x => x.turn);
             lhsUnit.pet.buffController.RemoveRangeBuff(buffList.Skip(1), lhsUnit, null);
             lhsUnit.pet.buffController.OnAddBuff(buff, lhsUnit, state);

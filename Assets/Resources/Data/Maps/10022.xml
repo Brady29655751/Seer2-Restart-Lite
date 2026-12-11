@@ -29,6 +29,21 @@
 							<action>battle</action>
 							<param>miracle</param>
 						</func>
+						<func type="click">
+							<description><![CDATA[常态神迹]]></description>
+							<action>battle</action>
+							<param>resident_miracle</param>
+							<condition>firstPet.uid=14798</condition>
+						</func>
+						<func type="branch">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=将神迹钢牙鲨设为首发再来挑战吧</param>
+							<param>item_icon=pet[14798]</param>
+							<param>option_num=1</param>
+							<condition>firstPet.uidNOT14798</condition>
+						</func>
 					</functionHandler>
 					<replyHandler>
 						<reply type="click">
@@ -123,6 +138,41 @@
 						    <param>title=选择要进化的巨齿鲨</param>
 						    <param>option_num=2</param>
 						    <param>callback=miracle</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="resident_miracle">
+					<settings count="1">
+						<mode>4</mode>
+						<initBuff>(field:600002)</initBuff>
+					</settings>
+					<enemy>
+						<pet id="20020" level="105">
+							<status>
+								<hp>15000</hp>
+								<cri>-1000</cri>
+							</status>
+							<initBuff>-8,61,-3112,24,-3120</initBuff>
+							<loopSkill>11730,11731,11732,11733,11730,11731,11732,11733,11730,11732,11729,11733</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>setPet</action>
+							<param>maxLevel=105</param>
+							<param>level=105</param>
+						</button>
+						<button type="auto">
+							<action>evolvePet</action>
+							<param>20019</param>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=神迹钢牙鲨已常驻神迹形态</param>
+							<param>item_icon=pet[14798]</param>
+							<param>option_num=1</param>
 						</button>
 					</winHandler>
 				</branch>

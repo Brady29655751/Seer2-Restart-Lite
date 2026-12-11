@@ -1,0 +1,100 @@
+<map name="光辉殿堂" category="102" id="10355" weather="0">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>480,160</initialPoint>
+	<music category="102">
+		<bgm>BGM_146</bgm>
+	</music>
+	<entities>
+		<npc id="1097001" resId="Pets/pet/12607.png" name="圣光灵王" size="279,208" pos="332.5,300" namePos="10,-220">
+			<anim id="Pets/anim/12607" pos="-0.5,0.5" scale="0.5,0.5" />
+			<description>圣光灵王</description>
+			<dialog>
+				<branch id="default" name="圣光灵王" icon="Pets/pet/12607" size="140,104" pos="10,45">
+					<content><![CDATA[一切正义力量，都来自内心的呼唤]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[挑战圣光灵王]]></description>
+							<action>battle</action>
+							<param>default</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[哪时候会出现心魔？]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="default">
+					<settings count="6" item="false">
+						<mode>3</mode>
+						<initBuff>(field:600000)</initBuff>
+					</settings>
+					<enemy>
+						<pet id="12607" level="100">
+							<status>
+								<hp>10000</hp>
+							</status>
+							<initBuff>-8,100,17,20,61,76,-3136,-3143[0][10]</initBuff>
+							<loopSkill>15607,15611,15609,15606,15604</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=你必须坚持10回合，向他证明你心中的正义</param>
+							<param>item_icon=pet[12607]</param>
+							<param>option_num=1</param>
+							<condition>activity[20020].done[12607][default]=[bool]false[default]false</condition>
+							<condition>battle.turnLTE10</condition>
+						</button>
+						<button type="auto">
+							<action>getPet</action>
+							<param>12607</param>
+							<condition>activity[20020].done[12607][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=【圣光灵王】已经放入精灵仓库</param>
+							<param>item_icon=pet[12607]</param>
+							<param>option_num=1</param>
+							<condition>activity[20020].done[12607][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>20020</param>
+							<param>done[12607][default]=true</param>
+							<condition>activity[20020].done[12607][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+					</winHandler>
+					<loseHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=尝试一些即使倒下仍能重新站起来的精灵吧！</param>
+							<param>item_icon=pet[12607]</param>
+							<param>option_num=1</param>
+						</button>
+					</loseHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+		</npc>
+	</entities>		
+</map>

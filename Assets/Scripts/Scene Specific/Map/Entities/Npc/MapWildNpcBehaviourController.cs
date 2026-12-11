@@ -13,13 +13,15 @@ public class MapWildNpcBehaviourController : MonoBehaviour
 
     public static bool CanUseWildBehaviour(NpcInfo info)
     {
-        return info?.wildInfo != null &&
-               info.battleHandler != null &&
-               info.battleHandler.Count > 0 &&
-               info.eventHandler != null &&
-               info.eventHandler.Any(handler =>
-                   handler.type == ButtonEventType.OnPointerClick &&
-                   handler.action == NpcAction.Battle);
+        return info?.wildInfo != null;
+        
+        // return info?.wildInfo != null &&
+        //        info.battleHandler != null &&
+        //        info.battleHandler.Count > 0 &&
+        //        info.eventHandler != null &&
+        //        info.eventHandler.Any(handler =>
+        //            handler.type == ButtonEventType.OnPointerClick &&
+        //            handler.action == NpcAction.Battle);
     }
 
     public static bool RequiresNavigator(NpcInfo info)

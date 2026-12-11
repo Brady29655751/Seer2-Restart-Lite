@@ -107,22 +107,12 @@ public class Battle
         Player.instance.currentBattle = this;
         Random.InitState(settings.seed);
 
-        /*
-        //TODO: Ver 3.5 测试版补丁
-        if (settings.mode == BattleMode.Card)
+        // 特殊 1 vs 2
+        if (settings.petCount < settings.parallelCount)
         {
-            foreach (var pet in masterPetBag)
-            {
-                if (pet == null)
-                    continue;
-
-                pet.statusController.anger = 35;
-                pet.skills.ownSkillId = pet.info.cards.skillIdList.ToArray();
-                pet.normalSkill = pet.ownSkill.Where(x => x.positionType != SkillType.必杀).ToList().Random(4).ToArray();
-                pet.skillController.superSkill = pet.ownSkill.FirstOrDefault(x => x.positionType == SkillType.必杀);
-            }
+            Array.Resize(ref masterPetBag, settings.parallelCount);
+            Array.Resize(ref clientPetBag, settings.parallelCount);
         }
-        */
 
         // 精靈大亂鬥模式
         if (settings.initBuffs.Exists(x => (x.Value != null) && (x.Value.id == Buff.BUFFID_PET_EXCHANGE)))

@@ -359,7 +359,7 @@ public class Effect
 
         var effectHandler = new EffectHandler();
         effectHandler.AddEffects(invokeUnit, postEffects);
-        effectHandler.CheckAndApply(state);
+        effectHandler.CheckAndApply(state, false);
     }
 
     private bool TryGetPostProcessEffects(string postExpr, BattleState state, out List<Effect> postEffects)

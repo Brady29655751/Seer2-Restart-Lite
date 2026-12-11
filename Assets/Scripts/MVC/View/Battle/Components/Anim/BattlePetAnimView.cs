@@ -276,7 +276,34 @@ public class BattlePetAnimView : BattleBaseView
                     CurrentPetSkeletonAnim.SetTimeScale(skillAnimSpeed);
                     this.ApplyAnimation(false);
                     this.ScreenShake(type);
-                    CurrentPetSkeletonAnim.SetAnimation(0, type, false).Complete += OnAnimationComplete;
+
+                    if (videoStartFrame >= 0)
+                    {
+                        PrepareVideoAnim();
+
+                        void OnVideoEnd(VideoPlayer vp)
+                        {
+                            videoPlayer.loopPointReached -= OnVideoEnd;
+                            if (CurrentPetSkeletonAnim != null)
+                            {
+                                CurrentPetSkeletonAnim.SetTimeScale(skillAnimSpeed);
+                            }
+                            videoRenderImage.color = Color.clear;
+                            RenderTexture.ReleaseTemporary(videoPlayer.targetTexture);
+                        }
+
+                        _ = SetDelayCallback((int)(videoStartFrame * 1000 / (24 * skillAnimSpeed)), () =>
+                        {
+                            videoPlayer.loopPointReached += OnVideoEnd;
+                            videoRenderImage.color = Color.white;
+                            if (CurrentPetSkeletonAnim != null)
+                                CurrentPetSkeletonAnim.SetTimeScale(0);
+
+                            videoPlayer.Play();
+                        });
+                    }
+
+                    CurrentPetSkeletonAnim.SetAnimation(0, type, false).Complete += OnAnimationComplete;   
 
                     _ = SetDelayCallback((int)(hitFrame * 1000 / (24 * skillAnimSpeed)), () =>
                     {

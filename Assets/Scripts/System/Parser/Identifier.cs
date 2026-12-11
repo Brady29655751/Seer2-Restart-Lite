@@ -64,6 +64,20 @@ public static class Identifier
             if (trimId.TryTrimStart("map.", out trimId))
                 return Player.instance.currentMap?.GetMapIdentifier(trimId) ?? float.MinValue;
 
+            if (trimId.TryTrimStart("pet", out trimId))
+            {
+                if (trimId.TryTrimParentheses(out var petIdExpr))
+                {
+                    var petId = (int)Identifier.GetIdentifier(petIdExpr);
+                    var pet = Pet.GetExamplePet(petId);
+                    if (pet == null)
+                        return float.MinValue;
+
+                    trimId = trimId.TrimStart($"[{petId}].");
+                    return pet.TryGetPetIdentifier(trimId, out var num) ? num : float.MinValue;
+                }
+            }
+
             return trimId switch
             {
                 "shoot" => gameData.shoot,
@@ -346,6 +360,9 @@ public static class Identifier
 
             if (trimId == "count")
                 return count;
+
+            if (trimId == "own")
+                return count > 0 ? 1 : 0;
 
             if (count <= 0)
                 return float.MinValue;
