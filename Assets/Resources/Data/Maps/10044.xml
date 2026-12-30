@@ -1,0 +1,103 @@
+<map name="圣域之门" category="102" id="10044" weather="0">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>480,160</initialPoint>
+	<music category="102">
+		<bgm>BGM_44</bgm>
+	</music>
+	<entities>
+		<npc id="1004401" resId="Pets/pet/14704.png" name="吉甘提卡" size="267,219" pos="515,190" namePos="0,-50">
+			<anim id="Pets/anim/14704" pos="0.2,-0.4" scale="1,1" />
+			<description>吉甘提卡</description>
+			<dialog>
+				<branch id="default" name="吉甘提卡" icon="Pets/pet/14704" size="178,146" pos="10,45">
+					<content><![CDATA[让祖系一族再次伟大]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[亚梅迪丝进化]]></description>
+							<action>battle</action>
+							<param>10196</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[这里是哪里？]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="10196">
+					<settings count="6">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="14704" level="100">
+							<status>
+								<atk>1200</atk>
+								<mat>1200</mat>
+								<spd>400</spd>
+								<hp>35000</hp>
+							</status>
+							<initBuff>-8,17,20,61,93,-3059,-3118,-3150</initBuff>
+							<loopSkill>15755,15756,15757,15758,15756,15759</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=PetSelect</param>
+						    <param>title=选择要进化的亚梅迪丝</param>
+						    <param>option_num=2</param>
+						    <param>callback=evolve</param>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+			<callbackHandler>
+				<button type="choose">
+					<action>openHintbox</action>
+					<param>type=PetSelect</param>
+				    <param>title=选择要进化的亚梅迪丝</param>
+				    <param>option_num=2</param>
+					<param>callback=evolve</param>
+				    <condition>data.PetSelect.uidNOT11473|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=必须选择等级100的亚梅迪丝！</param>
+				    <param>item_icon=pet[11473]</param>
+				    <param>option_num=1</param>
+					<param>callback=choose</param>
+				    <condition>data.PetSelect.uidNOT11473|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=亚梅迪丝已获得圣域之力</param>
+				    <param>item_icon=pet[14704]</param>
+				    <param>option_num=1</param>
+				    <condition>data.PetSelect.uid=11473</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+				<button type="evolve">
+				    <action>evolvePet</action>
+				    <param>index=data.PetSelectIndex</param>
+				    <param>14704</param>
+				    <condition>data.PetSelect.uid=11473</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+			</callbackHandler>
+		</npc>
+	</entities>		
+</map>

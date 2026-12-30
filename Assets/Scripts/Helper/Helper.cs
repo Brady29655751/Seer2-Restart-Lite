@@ -179,13 +179,12 @@ namespace System
             if (string.IsNullOrEmpty(str))
                 return new List<float>();
 
-            float tmp = 0;
             var split = str.Split(delimeter);
             List<float> list = new List<float>();
 
             for (int i = 0; i < split.Length; i++)
             {
-                if (float.TryParse(split[i], out tmp))
+                if (float.TryParse(split[i], out float tmp))
                 {
                     list.Add(tmp);
                     continue;

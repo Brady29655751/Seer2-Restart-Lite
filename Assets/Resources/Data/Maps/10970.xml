@@ -1,4 +1,4 @@
-<map name="龙尊仙境" category="104" id="10970" weather="0">
+<map name="龙尊仙境" category="104" id="10970" weather="0" switch="1">
 	<fightMapColor>64,64,64,255</fightMapColor>
 	<initialPoint>235,80</initialPoint>
 	<music category="102">
@@ -16,6 +16,11 @@
 							<description><![CDATA[获得龙尊]]></description>
 							<action>openDialog</action>
 							<param>battle</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[超进化]]></description>
+							<action>battle</action>
+							<param>evolve</param>
 						</func>
 					</functionHandler>
 					<replyHandler>
@@ -155,6 +160,29 @@
 						</button>
 					</winHandler>
 				</branch>
+				<branch id="evolve">
+					<settings count="1">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12800" level="105">
+							<status>
+								<hp>12800</hp>
+							</status>
+							<initBuff>-8,61,-3,-3059,-3118,-3150,-3112</initBuff>
+							<loopSkill>15725,15726,15727,15728,15729,15731,15732</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=PetSelect</param>
+						    <param>title=选择要进化的龙尊</param>
+						    <param>option_num=2</param>
+						    <param>callback=evolve</param>
+						</button>
+					</winHandler>
+				</branch>
 			</battle>
 			<eventHandler>
 				<button type="click">
@@ -182,6 +210,41 @@
 					<param>11029</param>
 					<param>done=true</param>
 					<condition>activity[11029].done=[bool]false[default]false</condition>
+				</button>
+				<button type="choose">
+					<action>openHintbox</action>
+					<param>type=PetSelect</param>
+				    <param>title=选择要进化的龙尊</param>
+				    <param>option_num=2</param>
+					<param>callback=evolve</param>
+				    <condition>data.PetSelect.uidNOT12167|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=必须选择等级100的龙尊！</param>
+				    <param>item_icon=pet[12167]</param>
+				    <param>option_num=1</param>
+					<param>callback=choose</param>
+				    <condition>data.PetSelect.uidNOT12167|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=龙尊已成功超进化</param>
+				    <param>item_icon=pet[12800]</param>
+				    <param>option_num=1</param>
+				    <condition>data.PetSelect.uid=12167</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+				<button type="evolve">
+				    <action>evolvePet</action>
+				    <param>index=data.PetSelectIndex</param>
+				    <param>12800</param>
+				    <condition>data.PetSelect.uid=12167</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
 				</button>
 			</callbackHandler>
 		</npc>

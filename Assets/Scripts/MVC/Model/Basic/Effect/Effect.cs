@@ -223,8 +223,20 @@ public class Effect
 
     public bool Condition(object invokeUnit, BattleState state, bool checkPhase = true, bool checkTurn = true)
     {
-        bool isCorrectPhase = ((state == null) && (timing == EffectTiming.Resident)) ||
-            ((state != null) && ((timing == state.phase) || ((state.phase > EffectTiming.Resident) && (timing == EffectTiming.All))));
+        bool isCorrectPhase = false;
+        if (state == null)
+        {
+            isCorrectPhase = timing == EffectTiming.Resident;   
+        } 
+        else 
+        {
+            if (timing == EffectTiming.None)
+                isCorrectPhase = true;
+            else if (timing == EffectTiming.All)
+                isCorrectPhase = state.phase > EffectTiming.Resident;
+            else
+                isCorrectPhase = state.phase == timing;
+        }
 
         if (checkPhase && !isCorrectPhase)
             return false;
@@ -359,7 +371,7 @@ public class Effect
 
         var effectHandler = new EffectHandler();
         effectHandler.AddEffects(invokeUnit, postEffects);
-        effectHandler.CheckAndApply(state, false);
+        effectHandler.CheckAndApply(state);
     }
 
     private bool TryGetPostProcessEffects(string postExpr, BattleState state, out List<Effect> postEffects)
@@ -376,13 +388,6 @@ public class Effect
             postEffects = effectIdList?.Select(skillId =>
                 Skill.GetSkill(skillId, false)?.effects?.Select(x => new Effect(x)).ToList()
             ).SelectMany(x => x).ToList();
-        }
-
-        // Fix timing
-        foreach (var e in postEffects)
-        {
-            if (e.timing == EffectTiming.None)
-                e.SetTiming(timing);
         }
 
         return true;

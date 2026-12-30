@@ -1,0 +1,257 @@
+<map name="龙尊魔境" category="104" id="-10970" resId="10970" weather="0" switch="-1">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>235,80</initialPoint>
+	<music category="102">
+		<bgm>BGM_970</bgm>
+	</music>
+	<entities>
+		<npc id="-1097001" resId="Pets/pet/12179.png" name="邪龙尊" size="224,169" pos="380,150" namePos="10,-25">
+			<anim id="Pets/anim/12179" pos="0,0" scale="1,1" />
+			<description>龙尊内心的阴暗面</description>
+			<dialog>
+				<branch id="default" name="龙尊" icon="Pets/pet/12167" size="140,105" pos="10,45">
+					<content><![CDATA[邪龙尊是我内心的阴暗面，帮助我战胜他！]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[获得邪龙尊]]></description>
+							<action>openDialog</action>
+							<param>battle</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[超进化]]></description>
+							<action>battle</action>
+							<param>evolve</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[这两年的年费都流行心魔吗]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+				<branch id="battle" name="龙尊" icon="Pets/pet/12167" size="140,105" pos="10,45">
+					<content><![CDATA[击败三个心魔即可获得邪龙尊！]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[龙之心魔]]></description>
+							<action>battle</action>
+							<param>dragon</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[蛇之心魔]]></description>
+							<action>battle</action>
+							<param>snake</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[马之心魔]]></description>
+							<action>battle</action>
+							<param>horse</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[获得邪龙尊]]></description>
+							<action>callback</action>
+							<param>get_pet</param>
+							<condition>activity[11030].done[dragon]=[bool]true[default]false</condition>
+							<condition>activity[11030].done[snake]=[bool]true[default]false</condition>
+							<condition>activity[11030].done[horse]=[bool]true[default]false</condition>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[太麻烦了]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+						<reply type="click">
+							<description><![CDATA[返回前页]]></description>
+							<action>openDialog</action>
+							<param>default</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="dragon">
+					<settings count="3" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="750" level="100">
+							<status>
+								<atk>600</atk>
+								<mat>600</mat>
+								<hp>2000</hp>
+							</status>
+							<initBuff>-8,93,-3082,20,-3066</initBuff>
+							<loopSkill>13676,13678,13679,13681,13682,13683,13684</loopSkill>
+							<superSkill>13680</superSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已击败龙之心魔</param>
+							<param>item_icon=pet[12179]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11030</param>
+							<param>done[dragon]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="snake">
+					<settings count="3" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="609" level="100">
+							<status>
+								<hp>2000</hp>
+							</status>
+							<initBuff>-8,93,-3082,20,-3148</initBuff>
+							<loopSkill>13282,13283,13277,13278,13279,13280</loopSkill>
+							<superSkill>13281</superSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已击败蛇之心魔</param>
+							<param>item_icon=pet[12179]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11030</param>
+							<param>done[snake]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="horse">
+					<settings count="3" star="5">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="801" level="100">
+							<status>
+								<hp>2000</hp>
+							</status>
+							<initBuff>-8,93,-3082,20,-3149,-4[0][20]</initBuff>
+							<loopSkill>15486,15487,15488,15490,15491,15492</loopSkill>
+							<superSkill>13229</superSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=已击败马之心魔</param>
+							<param>item_icon=pet[12179]</param>
+							<param>option_num=1</param>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11030</param>
+							<param>done[horse]=true</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="evolve">
+					<settings count="1">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12937" level="105">
+							<status>
+								<hp>12800</hp>
+							</status>
+							<initBuff>-8,61,-3,-3059,-3118,-3150,-3112</initBuff>
+							<loopSkill>15734,15735,15736,15737,15738,15739,15740,15741,15742</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=PetSelect</param>
+						    <param>title=选择要进化的邪龙尊</param>
+						    <param>option_num=2</param>
+						    <param>callback=evolve</param>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+			<callbackHandler>
+				<button type="get_pet">
+					<action>getPet</action>
+					<param>12178</param>
+					<condition>activity[11030].done=[bool]false[default]false</condition>
+				</button>
+				<button type="get_pet">
+					<action>openHintbox</action>
+					<param>type=Item</param>
+					<param>title=提示</param>
+					<param>content=【邪龙】已经放入精灵仓库</param>
+					<param>item_icon=pet[12178]</param>
+					<param>option_num=1</param>
+					<condition>activity[11030].done=[bool]false[default]false</condition>
+				</button>
+				<button type="get_pet">
+					<action>setActivity</action>
+					<param>11030</param>
+					<param>done=true</param>
+					<condition>activity[11030].done=[bool]false[default]false</condition>
+				</button>
+				<button type="choose">
+					<action>openHintbox</action>
+					<param>type=PetSelect</param>
+				    <param>title=选择要进化的邪龙尊</param>
+				    <param>option_num=2</param>
+					<param>callback=evolve</param>
+				    <condition>data.PetSelect.uidNOT12179|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=必须选择等级100的邪龙尊！</param>
+				    <param>item_icon=pet[12179]</param>
+				    <param>option_num=1</param>
+					<param>callback=choose</param>
+				    <condition>data.PetSelect.uidNOT12179|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=邪龙尊已成功超进化</param>
+				    <param>item_icon=pet[12937]</param>
+				    <param>option_num=1</param>
+				    <condition>data.PetSelect.uid=12179</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+				<button type="evolve">
+				    <action>evolvePet</action>
+				    <param>index=data.PetSelectIndex</param>
+				    <param>12937</param>
+				    <condition>data.PetSelect.uid=12179</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+			</callbackHandler>
+		</npc>
+	</entities>		
+</map>

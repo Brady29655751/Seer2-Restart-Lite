@@ -7,6 +7,7 @@
 	<initialPoint>200,200</initialPoint>
 	<entities>
 		<npc id="118001" resId="Pets/pet/780" name="Lv111 白龙驹" size="112,122" pos="285,210" namePos="0,0">
+			<anim id="Pets/anim/780" pos="-0.4,0.4" scale="0.7,0.7" />
 			<wild>
 				<movement mode="wander" radius="220" speed="34" idle="2,6" step="12,26" moveTick="0.05" snap="1" bob="1.25" bobSpeed="2" originalFacesRight="true" />
 				<talk chance="0.3" duration="4">
@@ -58,7 +59,8 @@
 			</eventHandler>
 		</npc>
 		<npc id="118002" resId="Pets/pet/780" name="Lv112 白龙驹" size="112,122" pos="485,210" namePos="0,0">
-			<wild>
+			<anim id="Pets/anim/780" pos="-0.4,0.4" scale="0.7,0.7" />
+			<wild visual="animation">
 				<movement mode="wander" radius="220" speed="34" idle="2,6" step="12,26" moveTick="0.05" snap="1" bob="1.25" bobSpeed="2"/>
 				<talk chance="0.3" duration="4">
 					<self image="emoji/toon/alert" />
@@ -109,5 +111,6 @@
 			</eventHandler>
 		</npc>
 		<teleport id="1" name="青竹迷境" pos="85,130" targetMapId="1170" />
+		<teleport id="2" name="密室出口" pos="740,260" targetMapId="1070" />
 	</entities>
 </map>

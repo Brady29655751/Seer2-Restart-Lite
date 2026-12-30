@@ -1,0 +1,150 @@
+<map name="暗黑圣堂" category="102" id="10092" weather="0">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>480,160</initialPoint>
+	<music category="102">
+		<bgm>BGM_94</bgm>
+	</music>
+	<entities>
+		<npc id="1009201" resId="Pets/pet/11732.png" name="哈迪斯" size="144,194" pos="410,240" namePos="0,0">
+			<anim id="Pets/anim/11732" pos="0,0" scale="1.2,1.2" />
+			<description>哈迪斯</description>
+			<dialog>
+				<branch id="default" name="哈迪斯" icon="Pets/pet/11732" size="115,155" pos="10,45">
+					<content><![CDATA[界王神在哪里发财呢？]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[挑战哈迪斯]]></description>
+							<action>battle</action>
+							<param>default</param>
+						</func>
+						<func type="click">
+							<description><![CDATA[超进化]]></description>
+							<action>battle</action>
+							<param>evolve</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[你新世界的怎么也想找阿卡迪亚]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="default">
+					<settings count="1" star="4">
+						<limit>(element:18)</limit>
+						<limitDesc>必须使用圣灵系精灵进行挑战哦！</limitDesc>
+					</settings>
+					<enemy>
+						<pet id="11732" level="100">
+							<status>
+								<def>600</def>
+								<mdf>600</mdf>
+								<spd>400</spd>
+								<hp>5000</hp>
+							</status>
+							<initBuff>-8,17,20,61</initBuff>
+							<loopSkill>15645,15641,15642,15634,15643</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>getPet</action>
+							<param>11731,1</param>
+							<condition>activity[11028].done[new]=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=【哈迪尔】已经放入精灵仓库</param>
+							<param>item_icon=pet[11731]</param>
+							<param>option_num=1</param>
+							<condition>activity[11028].done[new]=[bool]false[default]false</condition>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>11028</param>
+							<param>done[new]=true</param>
+							<condition>activity[11028].done[new]=[bool]false[default]false</condition>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="evolve">
+					<settings count="6">
+						<mode>3</mode>
+					</settings>
+					<enemy>
+						<pet id="12713" level="100">
+							<status>
+								<atk>600</atk>
+								<mat>600</mat>
+								<def>600</def>
+								<mdf>600</mdf>
+								<spd>400</spd>
+								<hp>30000</hp>
+							</status>
+							<initBuff>-8,17,20,61,-3,-3059,-3118,93,-3150,-3112</initBuff>
+							<loopSkill>15776,15777,15778,15779,15780,15781,15782,15783,15784</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=PetSelect</param>
+						    <param>title=选择要进化的哈迪斯</param>
+						    <param>option_num=2</param>
+						    <param>callback=evolve</param>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+			<callbackHandler>
+				<button type="choose">
+					<action>openHintbox</action>
+					<param>type=PetSelect</param>
+				    <param>title=选择要进化的哈迪斯</param>
+				    <param>option_num=2</param>
+					<param>callback=evolve</param>
+				    <condition>data.PetSelect.uidNOT11732|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=必须选择等级100的哈迪斯！</param>
+				    <param>item_icon=pet[11732]</param>
+				    <param>option_num=1</param>
+					<param>callback=choose</param>
+				    <condition>data.PetSelect.uidNOT11732|data.PetSelect.level&lt;100</condition>
+				</button>
+				<button type="evolve">
+				    <action>openHintbox</action>
+				    <param>type=Item</param>
+				    <param>title=提示</param>
+				    <param>content=哈迪斯已成功超进化</param>
+				    <param>item_icon=pet[12713]</param>
+				    <param>option_num=1</param>
+				    <condition>data.PetSelect.uid=11732</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+				<button type="evolve">
+				    <action>evolvePet</action>
+				    <param>index=data.PetSelectIndex</param>
+				    <param>12713</param>
+				    <condition>data.PetSelect.uid=11732</condition>
+				    <condition>data.PetSelect.levelGTE100</condition>
+				</button>
+			</callbackHandler>
+		</npc>
+	</entities>		
+</map>

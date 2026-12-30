@@ -444,6 +444,8 @@ public class Buff
                 foreach (var e in effects)
                     e.source = this;
 
+                // 修改隐藏
+                options.Set("hide", info.hide ? "1" : "0");
                 return;
             
             case "value":

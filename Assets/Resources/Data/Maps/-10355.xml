@@ -1,0 +1,96 @@
+<map name="暗影殿堂" category="102" id="-10355" resId="10355" weather="0" switch="-1">
+	<fightMapColor>64,64,64,255</fightMapColor>
+	<initialPoint>480,160</initialPoint>
+	<music category="102">
+		<bgm>BGM_146</bgm>
+	</music>
+	<entities>
+		<npc id="-1035501" resId="Pets/pet/12612.png" name="邪影之尊" size="264,210" pos="332.5,300" namePos="10,-220">
+			<anim id="Pets/anim/12612" pos="0.4,0" scale="1.2,1.2" />
+			<description>邪影之尊</description>
+			<dialog>
+				<branch id="default" name="邪影之尊" icon="Pets/pet/12612" size="176,140" pos="10,45">
+					<content><![CDATA[那三个家伙到底去哪里摸鱼了？]]></content>
+					<functionHandler>
+						<func type="click">
+							<description><![CDATA[挑战邪影之尊]]></description>
+							<action>battle</action>
+							<param>default</param>
+						</func>
+					</functionHandler>
+					<replyHandler>
+						<reply type="click">
+							<description><![CDATA[这个心魔长得和圣光灵王不像啊]]></description>
+							<action>openDialog</action>
+							<param>null</param>
+						</reply>
+					</replyHandler>
+				</branch>
+			</dialog>
+			<battle>
+				<branch id="default">
+					<settings count="6" item="false" simulate="true">
+						<mode>3</mode>
+					</settings>
+					<player>
+						<pet id="12607" level="100">
+							<status>
+								<atk>1000</atk>
+								<mat>1000</mat>
+								<spd>500</spd>
+								<hp>10000</hp>
+							</status>
+							<initBuff>17,410010,76</initBuff>
+							<normalSkill>15611,15598,15606,15610</normalSkill>
+							<superSkill>15607</superSkill>
+						</pet>
+					</player>
+					<enemy>
+						<pet id="12612" level="100">
+							<status>
+								<atk>5000</atk>
+								<mat>5000</mat>
+								<spd>400</spd>
+								<hp>10000</hp>
+							</status>
+							<initBuff>17,410010,-4[0][20]</initBuff>
+							<loopSkill>15747,15748,15749,15753</loopSkill>
+							<superSkill>15750</superSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>getPet</action>
+							<param>12612</param>
+							<condition>activity[20020].done[12612][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=【邪影之尊】已经放入精灵仓库</param>
+							<param>item_icon=pet[12612]</param>
+							<param>option_num=1</param>
+							<condition>activity[20020].done[12612][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+						<button type="auto">
+							<action>setActivity</action>
+							<param>20020</param>
+							<param>done[12612][default]=true</param>
+							<condition>activity[20020].done[12612][default]=[bool]false[default]false</condition>
+							<condition>battle.turn&gt;10</condition>
+						</button>
+					</winHandler>
+				</branch>
+			</battle>
+			<eventHandler>
+				<button type="click">
+					<action>openDialog</action>
+					<param>default</param>
+				</button>
+			</eventHandler>
+		</npc>
+	</entities>		
+</map>

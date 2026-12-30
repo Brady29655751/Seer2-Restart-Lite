@@ -916,7 +916,10 @@ public static class EffectAbilityHandler
 
         // Switch special type
         if (typeRange.Contains(BuffType.Power))
-            idRange.AddRange(Buff.powerupBuffIds.Concat(Buff.powerdownBuffIds));
+        {
+            typeRange.Add(BuffType.Powerup);
+            typeRange.Add(BuffType.Powerdown);
+        }
 
         if (typeRange.Contains(BuffType.Powerup))
             idRange.AddRange(Buff.powerupBuffIds);
@@ -1055,7 +1058,10 @@ public static class EffectAbilityHandler
 
         // Switch special type.
         if (typeRange.Remove(BuffType.Power))
-            idRange.AddRange(Buff.powerupBuffIds.Concat(Buff.powerdownBuffIds));
+        {
+            typeRange.Add(BuffType.Powerup);
+            typeRange.Add(BuffType.Powerdown);
+        }
 
         if (typeRange.Remove(BuffType.Powerup))
             idRange.AddRange(Buff.powerupBuffIds);
@@ -1378,13 +1384,14 @@ public static class EffectAbilityHandler
             if ((!bool.TryParse(setAnger, out bool isSetAnger)) || (!bool.TryParse(resetParam, out bool isResetParam)))
                 return false;
 
+            var availableAnger = (lhsUnit.pet.buffController.GetBuff(61) == null) ? lhsUnit.pet.anger : int.MaxValue;
             Skill newSkill = new Skill(value switch
             {
                 "-1" => Skill.GetNoOpSkill(),
                 "-3" => Skill.GetPetChangeSkillWithTiming(lhsSkill, EffectTiming.OnTurnEnd),
                 "-4" => Skill.GetEscapeSkill(),
                 "random" => Skill.GetRandomSkill(),
-                "random[available]" => lhsUnit.pet.skillController.GetAvailableSkills(lhsUnit.pet.anger).Random(),
+                "random[available]" => lhsUnit.pet.skillController.GetAvailableSkills(availableAnger).Random(),
                 _ => Skill.GetSkill((int)Parser.ParseEffectOperation(value, effect, lhsUnit, rhsUnit)),
             });
 

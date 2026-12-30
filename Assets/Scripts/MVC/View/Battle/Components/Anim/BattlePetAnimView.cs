@@ -305,6 +305,16 @@ public class BattlePetAnimView : BattleBaseView
 
                     CurrentPetSkeletonAnim.SetAnimation(0, type, false).Complete += OnAnimationComplete;   
 
+                    // 如果特别写 transform 则校正位置和大小
+                    var transformInfo = PetUISystem.GetPetTransformInfo(this.currentPet.ui.animId, type);
+                    if (transformInfo != null)
+                    {
+                        var pos = transformInfo.GetPositionByType(type);
+                        var scale = transformInfo.GetScaleByType(type);
+                        CurrentPetSkeletonAnim.transform.position = pos;   
+                        CurrentPetSkeletonAnim.transform.localScale = scale;
+                    }
+
                     _ = SetDelayCallback((int)(hitFrame * 1000 / (24 * skillAnimSpeed)), () =>
                     {
                         // 若不為必殺技則擊中才有音效

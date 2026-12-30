@@ -90,6 +90,21 @@
 							<action>battle</action>
 							<param>miracle</param>
 						</func>
+						<func type="click">
+							<description><![CDATA[常态神迹]]></description>
+							<action>battle</action>
+							<param>resident_miracle</param>
+							<condition>firstPet.uid=13786</condition>
+						</func>
+						<func type="branch">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=将神迹里奥斯设为首发再来挑战吧</param>
+							<param>item_icon=pet[13786]</param>
+							<param>option_num=1</param>
+							<condition>firstPet.uidNOT13786</condition>
+						</func>
 					</functionHandler>
 					<replyHandler>
 						<reply type="click">
@@ -185,6 +200,40 @@
 						    <param>title=选择要进化的里奥杰斯</param>
 						    <param>option_num=2</param>
 						    <param>callback=miracle</param>
+						</button>
+					</winHandler>
+				</branch>
+				<branch id="resident_miracle">
+					<settings count="1">
+						<mode>4</mode>
+						<weather>3</weather>
+					</settings>
+					<enemy>
+						<pet id="13142" level="105">
+							<status>
+								<hp>25000</hp>
+							</status>
+							<initBuff>-8,61,3017</initBuff>
+							<loopSkill>14163,14159,14165,14166,14167</loopSkill>
+						</pet>
+					</enemy>
+					<winHandler>
+						<button type="auto">
+							<action>setPet</action>
+							<param>maxLevel=105</param>
+							<param>level=105</param>
+						</button>
+						<button type="auto">
+							<action>evolvePet</action>
+							<param>20021</param>
+						</button>
+						<button type="auto">
+							<action>openHintbox</action>
+							<param>type=Item</param>
+							<param>title=提示</param>
+							<param>content=神迹里奥斯已常驻神迹形态</param>
+							<param>item_icon=pet[20021]</param>
+							<param>option_num=1</param>
 						</button>
 					</winHandler>
 				</branch>
